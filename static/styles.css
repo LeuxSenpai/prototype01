@@ -1,0 +1,213 @@
+/* Base body styling */
+body {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #e0e0e0; /* light grey text for contrast */
+}
+
+/* Page-specific backgrounds */
+body.home {
+    background-image: url('/static/gbg.jpg'); /* homepage background */
+}
+
+body.rank {
+    background-image: url('/static/2.webp'); /* rank page background */
+}
+
+body.goalrush {
+    background-image: url('/static/gbg-goalrush.jpg'); /* goalrush page background */
+}
+
+body.games {
+    background-image: url('/static/gbg-games.jpg'); /* games page background */
+}
+
+body.player {
+    background-image: url('/static/1.jpg'); /* player page background */
+}
+
+body.logout {
+    background-image: url('/static/gbg-logout.jpg'); /* logout page background */
+}
+
+body.register {
+    background-image: url('/static/gbg-register.jpg'); /* register page background */
+}
+
+body.login {
+    background-image: url('/static/gbg-login.jpg'); /* login page background */
+}
+
+/* Navbar - fully transparent, no border, rounder corners, with spacing */
+nav.navbar {
+    background-color: transparent !important; /* fully transparent, overrides bg-light */
+    backdrop-filter: blur(6px); /* default blur */
+    border: none !important; /* remove border */
+    border-radius: 15px; /* rounder corners */
+    margin-bottom: 30px; /* add space below navbar */
+}
+
+/* Less intense blur for navbar on player page */
+body.player nav.navbar {
+    backdrop-filter: blur(2px); /* reduced blur for player page */
+}
+
+nav.navbar .navbar-brand,
+nav.navbar .nav-link {
+    color: #00ff00 !important; /* neon green for brand and links */
+}
+
+nav.navbar .nav-link:hover {
+    color: #00ffaa !important; /* lighter neon green on hover */
+}
+
+nav.navbar .navbar-toggler {
+    border-color: #00ff00; /* neon green border for toggler */
+}
+
+nav.navbar .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%2300ff00' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E"); /* neon green toggler icon */
+}
+
+/* Main container - rounder black borders (not used in player.html) */
+main.container {
+    background: rgba(0, 0, 0, 0.6); /* semi-transparent black for main content */
+    border-radius: 25px; /* rounder borders */
+    border: 2px solid #000000; /* black border */
+    box-shadow: 0px 0px 20px #00ff00aa; /* neon green glow */
+    padding: 20px;
+}
+
+/* Remove container styling for player page */
+body.player main.container {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+/* Alert messages */
+.alert-primary {
+    background: rgba(0, 0, 0, 0.7);
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    text-shadow: 0 0 5px #00ff00aa;
+}
+
+/* Profile Page */
+.image-container {
+    position: relative;
+    display: inline-block;
+    margin-top: 50px;
+    background: none; /* no background */
+    border: none; /* no border */
+    box-shadow: none; /* no shadow */
+}
+
+.profile-image {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 0; /* remove border radius */
+    box-shadow: none; /* remove neon green glow */
+}
+
+.username-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #00ff00;
+    text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00aa;
+}
+
+.stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    font-size: 1.2rem;
+    margin-top: 20px;
+}
+
+.stat-box {
+    background: none; /* remove semi-transparent black */
+    color: #00ff00;
+    padding: 15px 25px;
+    border: none; /* remove any border */
+    box-shadow: none; /* remove neon green glow */
+    font-weight: bold;
+    text-shadow: 0 0 5px #000000; /* subtle shadow for readability */
+}
+
+/* Rankings Page */
+.ranking-title {
+    font-weight: bold;
+    font-size: 2.5rem;
+    color: #00ff00;
+    text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00aa;
+}
+
+.ranking-subtitle {
+    color: #a0ffa0;
+}
+
+/* Top 5 Cards */
+.top-card {
+    width: 180px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid #00ff00;
+    border-radius: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    color: #00ff00;
+}
+
+.top-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 0px 20px #00ff00aa;
+}
+
+/* Scrollable list */
+.scrollable-list {
+    max-height: 300px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #00ff00 #00000066;
+}
+
+.scrollable-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scrollable-list::-webkit-scrollbar-thumb {
+    background-color: #00ff00;
+    border-radius: 3px;
+}
+
+/* List item */
+.scrollable-list li {
+    background: rgba(0, 0, 0, 0.5);
+    border-bottom: 1px solid #00ff00;
+    color: #00ff00;
+    padding: 10px;
+    transition: background 0.2s ease;
+}
+
+.scrollable-list li:hover {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 20px;
+}
+
+footer form input[type="image"] {
+    filter: drop-shadow(0 0 5px #00ff00aa); /* neon glow for validator image */
+}

@@ -1,0 +1,107 @@
+{% extends "layout.html" %}
+
+{% set body_class = 'home' %}
+
+{% block title %}
+    Welcome to TheFinalWhistle – Competitive Football Platform
+{% endblock %}
+
+{% block main %}
+<div class="container my-5">
+    <!-- Hero Section -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold display-4">⚽ TheFinalWhistle</h1>
+        <p class="lead text-muted">
+            Compete. Connect. Rise to the Top. <br>
+            The ultimate football platform for players and teams.
+        </p>
+
+        {% if not session.get("user_id") %}
+            <a href="/signup" class="btn btn-primary btn-lg mt-3">Join Now</a>
+        {% endif %}
+    </div>
+
+    <!-- Overview -->
+    <section class="mb-5">
+        <h2 class="fw-bold text-center mb-4">What is TheFinalWhistle?</h2>
+        <p class="text-center mx-auto" style="max-width: 800px;">
+            TheFinalWhistle blends competitive football gameplay with social networking.
+            Every player gets a FIFA-style card that updates with real performance stats,
+            and a profile like Instagram where you can share football videos, photos, and achievements.
+            Join as an individual or in a clan (team) to compete in tournaments, climb leaderboards,
+            earn titles, and win rewards.
+        </p>
+    </section>
+
+    <!-- Features -->
+    <section class="mb-5">
+        <h2 class="fw-bold text-center mb-4">Core Features</h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100 p-3">
+                    <h4>🏅 Player Profiles</h4>
+                    <p>FIFA-style cards with dynamic stats, plus photo/video sharing like Instagram.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100 p-3">
+                    <h4>🏆 Tournaments</h4>
+                    <p>Weekly competitions for individuals and clans with live stat tracking.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm h-100 p-3">
+                    <h4>👥 Clans</h4>
+                    <p>Create or join clans, recruit based on stats, and chat with your team.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboards & Rewards -->
+    <section class="mb-5">
+        <h2 class="fw-bold text-center mb-4">Leaderboards & Rewards</h2>
+        <p class="text-center mx-auto" style="max-width: 800px;">
+            Climb the player and clan leaderboards by performing well in tournaments.
+            Earn achievements like <strong>"Top Scorer"</strong> or <strong>"Best Defender"</strong>,
+            gain elite titles, level up, and compete for real monetary rewards every week and month.
+        </p>
+    </section>
+
+    <!-- How It Works -->
+    <section class="mb-5">
+        <h2 class="fw-bold text-center mb-4">How It Works</h2>
+        <div class="row g-4">
+            <div class="col-md-3 text-center">
+                <span class="badge bg-primary fs-5">1</span>
+                <p class="mt-2 fw-semibold">Sign up & create your profile</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <span class="badge bg-primary fs-5">2</span>
+                <p class="mt-2 fw-semibold">Join or create a clan</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <span class="badge bg-primary fs-5">3</span>
+                <p class="mt-2 fw-semibold">Compete in weekly tournaments</p>
+            </div>
+            <div class="col-md-3 text-center">
+                <span class="badge bg-primary fs-5">4</span>
+                <p class="mt-2 fw-semibold">Climb leaderboards & win rewards</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <div class="text-center mt-5">
+        <h3>Ready to show your skills?</h3>
+        {% if not session.get("user_id") %}
+            <a href="/signup" class="btn btn-success btn-lg mt-3">Get Started</a>
+        {% else %}
+           <div class="mt-3">
+            <a href="https://chat.whatsapp.com/https://chat.whatsapp.com/IWYzgLnsG7Z1rFC83zU0AV" target="_blank" class="btn btn-success btn-lg mx-2" style="background-color: #25D366; border-color: #25D366; color: #ffffff; text-shadow: none;">Join</a>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

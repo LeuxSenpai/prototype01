@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Player Rankings
+{% endblock %}
+
+{% block main %}
+<div class="text-center my-4">
+    <h2 class="ranking-title">🏆 Top Goal Scorers</h2>
+    <p class="ranking-subtitle">The best players ranked by goals scored</p>
+</div>
+
+<!-- Top 5 in horizontal cards -->
+<div class="d-flex justify-content-center gap-3 flex-wrap mb-4">
+    {% for player in players %}
+        {% if loop.index <= 5 %}
+            <a href="{{ url_for('player_profile', username=player.username) }}" class="text-decoration-none text-dark">
+    <div class="card text-center shadow-sm" style="width: 180px; cursor: pointer;">
+        <div class="card-body">
+            <h5 class="card-title text-primary">#{{ loop.index }}</h5>
+            <p class="fw-semibold">{{ player.username }}</p>
+            <p class="text-muted small">{{ player.position }}</p>
+            <span class="badge bg-success fs-6 px-3 py-2">
+                ⚽ {{ player.goals if player.goals is not none else 0 }}
+            </span>
+        </div>
+    </div>
+</a>
+
+        {% endif %}
+    {% endfor %}
+</div>
+<!-- Scrollable list for 6th place onward -->
+<div class="mx-auto w-50">
+    <ul class="list-group scrollable-list shadow rounded-3 overflow-hidden">
+        {% for player in players %}
+            {% if loop.index > 5 %}
+                <a href="{{ url_for('player_profile', username=player.username) }}" class="text-decoration-none text-dark">
+                    <li class="list-group-item d-flex justify-content-between align-items-center py-2" style="cursor: pointer;">
+                        <div>
+                            <strong class="me-2 text-primary">#{{ loop.index }}</strong>
+                            <span class="fw-semibold">{{ player.username }}</span>
+                            <span class="text-muted small">({{ player.position }})</span>
+                        </div>
+                        <span class="badge bg-success px-3 py-2">
+                            ⚽ {{ player.goals if player.goals is not none else 0 }}
+                        </span>
+                    </li>
+                </a>
+            {% endif %}
+        {% endfor %}
+    </ul>
+</div>
+
+{% endblock %}
