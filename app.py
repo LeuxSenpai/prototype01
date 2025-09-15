@@ -1,6 +1,6 @@
 import os
 
-import sqlite3 
+from cs50 import SQL #using this to avoid multi thread issues
 from flask import Flask, flash, redirect, render_template, request, session
 from flask_session import Session
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -17,9 +17,7 @@ app.config["SESSION_TYPE"] = "filesystem"
 Session(app)
 
 # Connect to DB
-conn = sqlite3.connect("ballstorage.db")
-conn.row_factory = sqlite3.Row  # makes rows behave like dicts (similar to cs50.SQL)
-db = conn.cursor()
+db = SQL("sqlite:///ballstorage.db")
 
 
 @app.after_request
